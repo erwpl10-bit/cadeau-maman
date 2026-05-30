@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour ma Maman ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#ffc3a0);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:700px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    z-index:2;
+}
+
+h1{
+    color:#e91e63;
+    margin-bottom:20px;
+}
+
+#message{
+    font-size:1.5em;
+    color:#444;
+    min-height:100px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.message-animation{
+    animation:pop 0.7s ease;
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(0.5);
+        opacity:0;
+    }
+    70%{
+        transform:scale(1.1);
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+button{
+    border:none;
+    padding:15px 35px;
+    font-size:18px;
+    border-radius:15px;
+    cursor:pointer;
+    background:#e91e63;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.heart{
+    position:fixed;
+    pointer-events:none;
+    animation:fly 4s linear forwards;
+    z-index:1;
+}
+
+@keyframes fly{
+    0%{
+        opacity:1;
+        transform:translateY(0) scale(0.5) rotate(0deg);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(-600px) scale(2) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>❤️ Pour ma Maman ❤️</h1>
+
+    <div id="message">
+        Clique sur le bouton pour découvrir un message 💌
+    </div>
+
+    <button onclick="nouveauMessage()">
+        💖 Nouveau message
+    </button>
+</div>
+
+<script>
+
+const messages = [
+"Merci pour tout ce que tu fais pour moi ❤️",
+"Tu es la meilleure maman du monde 🌍",
+"Je suis fier d'être ton enfant 💖",
+"Merci pour tous les sacrifices que tu as faits pour moi ✨",
+"Ton sourire illumine mes journées ☀️",
+"Tu mérites tout le bonheur du monde 🌸",
+"Je t'aime plus que les mots ne peuvent le dire ❤️",
+"Merci de toujours croire en moi 🤗",
+"Chaque souvenir avec toi est précieux 💕",
+"Tu es mon modèle et mon inspiration ⭐",
+"Merci d'être toujours là pour moi 💝",
+"Tu rends ma vie meilleure chaque jour 🌷",
+"Tu es une personne extraordinaire ✨",
+"J'ai beaucoup de chance de t'avoir comme maman ❤️",
+"Tu es la personne la plus gentille que je connaisse 💖"
+];
+
+function creerCoeur(){
+
+    const coeur = document.createElement("div");
+
+    coeur.classList.add("heart");
+
+    coeur.innerHTML = ["❤️","💖","💕","💗","💓"][Math.floor(Math.random()*5)];
+
+    coeur.style.left = Math.random()*window.innerWidth + "px";
+
+    coeur.style.bottom = "-50px";
+
+    coeur.style.fontSize = (20 + Math.random()*40) + "px";
+
+    document.body.appendChild(coeur);
+
+    setTimeout(()=>{
+        coeur.remove();
+    },4000);
+}
+
+function pluieDeCoeurs(){
+
+    for(let i=0;i<40;i++){
+
+        setTimeout(()=>{
+            creerCoeur();
+        },i*50);
+
+    }
+}
+
+function nouveauMessage(){
+
+    const random =
+    Math.floor(Math.random()*messages.length);
+
+    const message =
+    document.getElementById("message");
+
+    message.classList.remove("message-animation");
+
+    void message.offsetWidth;
+
+    message.innerHTML = messages[random];
+
+    message.classList.add("message-animation");
+
+    pluieDeCoeurs();
+}
+
+setInterval(()=>{
+    creerCoeur();
+},800);
+
+</script>
+
+</body>
+</html>
